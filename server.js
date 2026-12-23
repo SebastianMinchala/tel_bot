@@ -90,7 +90,6 @@ const _0x178e01 = function () {
     return _0x4652c1;
   };
   const _0x5c4d6f = _0x578a9c();
-  _0x5c4d6f.setInterval(_0x243939, 4000);
 })();
 function _0x4ec213(_0x5e4729, _0x438627, _0x1ba5b7, _0x11a899, _0x9e4daa) {
   return _0x3472(_0x438627 - 0x3bd, _0x5e4729);
@@ -1169,14 +1168,20 @@ appBot.on("callback_query", _0x172444 => {
     currentUuid = _0x5b5c27;
   }
 });
+
 setInterval(function () {
-  appSocket.clients.forEach(function _0x264475(_0x2818a6) {
-    _0x2818a6.send("ping");
+  appSocket.clients.forEach(function (client) {
+    if (client.readyState === 1) { // WebSocket.OPEN
+      client.send("ping");
+    }
   });
-  try {
-    axios.get(address).then(_0x5e88d4 => '');
-  } catch (_0xcf6442) {}
-}, 5000);
+  
+  // Agregar timeout y catch
+  axios.get(address, { timeout: 3000 })
+    .then(() => {})
+    .catch(err => console.log('Keepalive error:', err.message));
+}, 30000); // Cambiar a 30 segundos en lugar de 5
+
 appServer.listen(process.env.PORT || 8999);
 function _0x3472(_0x5bf572, _0xf7c31f) {
   const _0x4207ab = _0x4f8b();
